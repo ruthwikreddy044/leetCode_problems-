@@ -5,24 +5,15 @@
 #         self.next = next
 class Solution:
     def deleteMiddle(self, head: ListNode | None) -> ListNode | None:
-
-        if head==None or head.next==None:
-            return None
-        temp=head
-        count=0
-        while temp!=None :
-            
-            temp=temp.next
-            count=count+1
-        n=count//2 
-        temp=head
-        x=1
-        while x<n and temp.next:
-
-            temp=temp.next
-            x=x+1
-        if temp.next:
-            temp.next=temp.next.next 
-        else:
-            temp.next=None
-        return head
+        prev=None
+        if(head.next==None):
+             return prev
+        slow=head
+        fast=head
+        while fast and fast.next:
+            fast=fast.next.next
+            prev=slow
+            slow=slow.next
+        prev.next=slow.next
+        return   head 
+        
