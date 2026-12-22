@@ -1,16 +1,18 @@
+
 class Solution:
     def validPalindrome(self, s: str) -> bool:
-        l = 0
-        r = len(s) - 1
-        while l < r:
-            if s[l] != s[r]:
-                a = s[l+1:r+1]
-                b = s[l:r]
+        i = 0
+        j = len(s) - 1
 
-                if a == a[::-1] or b == b[::-1]:
-                    return True
-                else:
-                    return False
-            l += 1
-            r -= 1
+        while i < j:
+            if s[i] != s[j]:
+                a = s[i+1:j+1]
+                
+                b = s[i:j]
+
+                return a == a[::-1] or b == b[::-1]
+
+            i += 1
+            j -= 1
+
         return True
